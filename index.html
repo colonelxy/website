@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harold Achiando — Smart Contract Security Auditor</title>
+  <meta name="description" content="Harold Achiando — smart contract security auditor specializing in Solana, AI agents, and RWA. Audit portfolio, methodology, and reproducible findings.">
+  <meta name="theme-color" content="#0d1117">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Harold Achiando — Smart Contract Security Auditor">
+  <meta property="og:description" content="Solana · AI Agents · RWA — audit portfolio and reproducible findings.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://colonelxy.github.io">
+  <meta property="og:image" content="https://colonelxy.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@colonelxy">
+  <meta name="twitter:creator" content="@colonelxy">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1117'/><text x='50' y='70' font-size='62' font-family='monospace' font-weight='bold' fill='%23a371f7' text-anchor='middle'>◈</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       HEADER
+       ═══════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">Harold Achiando</a>
+      <nav class="nav">
+        <a href="#findings">Findings</a>
+        <a href="#domains">Domains</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════
+         HERO
+         ═══════════════════════════════════════════════ -->
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow">
+          <span class="status-dot"></span>
+          Smart Contract Security Auditor
+        </p>
+
+        <h1 class="hero-title">
+          Harold&nbsp;Achiando
+        </h1>
+
+        <p class="hero-subtitle">
+          <span>Solana</span>
+          <span class="sep">·</span>
+          <span>AI Agents</span>
+          <span class="sep">·</span>
+          <span>RWA</span>
+        </p>
+
+        <p class="hero-lead">
+          I audit Solana programs where the trust boundary has moved —
+          into <strong>autonomous agents</strong> that hold signing authority,
+          and into <strong>RWA tokens</strong> built on Token-2022 extensions.
+          Account validation, checked arithmetic, and CPI safety are the floor,
+          not the ceiling.
+        </p>
+
+        <div class="hero-cta">
+          <a href="https://github.com/colonelxy/audit-portfolio" class="btn btn-primary">
+            View audit portfolio
+            <span class="arrow">→</span>
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            Get in touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         FEATURED FINDINGS
+         ═══════════════════════════════════════════════ -->
+    <section id="findings" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">// 01</p>
+          <h2 class="section-title">Featured findings</h2>
+          <p class="section-desc">
+            The ones I'd want a reviewer to read first. Each with a reproducible proof of concept.
+          </p>
+        </div>
+
+        <div class="findings-grid">
+
+          <a class="finding-card" href="https://github.com/colonelxy/audit-portfolio/tree/main/competitive-audits/2027-03-arena-vault">
+            <div class="finding-head">
+              <span class="sev sev-high">High</span>
+              <span class="finding-target">Arena · vault</span>
+            </div>
+            <h3 class="finding-title">Missing PDA validation on withdraw</h3>
+            <p class="finding-desc">
+              Any signer can drain any vault by passing a vault account belonging to a different user.
+            </p>
+            <div class="finding-foot">
+              <span class="mono">2027-03</span>
+              <span class="link-arrow">PoC →</span>
+            </div>
+          </a>
+
+          <a class="finding-card" href="https://github.com/colonelxy/audit-portfolio/tree/main/shadow-audits/2027-04-agent-policy">
+            <div class="finding-head">
+              <span class="sev sev-high">High</span>
+              <span class="finding-target">Shadow · agent-policy</span>
+            </div>
+            <h3 class="finding-title">No deterministic gate between LLM output and CPI</h3>
+            <p class="finding-desc">
+              Agent's proposed action reaches the on-chain program without an independent verifier.
+            </p>
+            <div class="finding-foot">
+              <span class="mono">2027-04</span>
+              <span class="link-arrow">Report →</span>
+            </div>
+          </a>
+
+          <a class="finding-card" href="https://github.com/colonelxy/audit-portfolio/tree/main/shadow-audits/2027-02-rwa-mint">
+            <div class="finding-head">
+              <span class="sev sev-medium">Medium</span>
+              <span class="finding-target">Shadow · rwa-mint</span>
+            </div>
+            <h3 class="finding-title">Permanent delegate not checked on thaw</h3>
+            <p class="finding-desc">
+              Issuer can reclaim any holder's tokens despite "self-custody" marketing claims.
+            </p>
+            <div class="finding-foot">
+              <span class="mono">2027-02</span>
+              <span class="link-arrow">Report →</span>
+            </div>
+          </a>
+
+          <a class="finding-card" href="https://github.com/colonelxy/audit-portfolio/tree/main/competitive-audits/2027-05-arena-lend">
+            <div class="finding-head">
+              <span class="sev sev-medium">Medium</span>
+              <span class="finding-target">Arena · lend</span>
+            </div>
+            <h3 class="finding-title">Rounding direction favors withdrawer</h3>
+            <p class="finding-desc">
+              One-unit dust per withdrawal is exploitable at scale against the lending pool.
+            </p>
+            <div class="finding-foot">
+              <span class="mono">2027-05</span>
+              <span class="link-arrow">PoC →</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         DOMAINS
+         ═══════════════════════════════════════════════ -->
+    <section id="domains" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">// 02</p>
+          <h2 class="section-title">What I audit</h2>
+          <p class="section-desc">
+            Three domains, one methodology: read the code, challenge the assumptions, prove the gap.
+          </p>
+        </div>
+
+        <div class="domains-grid">
+
+          <div class="domain">
+            <div class="domain-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3 class="domain-title">Solana</h3>
+            <p class="domain-desc">
+              Anchor and native Rust. Account-first state machines, PDA validation,
+              checked arithmetic, CPI safety — the audit surface a Solana program lives or dies on.
+            </p>
+          </div>
+
+          <div class="domain">
+            <div class="domain-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="2"/>
+                <circle cx="5" cy="19" r="2"/>
+                <circle cx="19" cy="19" r="2"/>
+                <path d="M12 7v6M12 13l-5 4M12 13l5 4"/>
+              </svg>
+            </div>
+            <h3 class="domain-title">AI Agents</h3>
+            <p class="domain-desc">
+              Protocols where an LLM holds signing authority or triggers on-chain execution.
+              Policy gates, prompt injection, memory persistence — the new trust boundary.
+            </p>
+          </div>
+
+          <div class="domain">
+            <div class="domain-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 018 0v3"/>
+                <circle cx="12" cy="15.5" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="domain-title">RWA</h3>
+            <p class="domain-desc">
+              Token-2022 extensions, MPL-3643, and the off-chain assumptions that
+              on-chain code cannot enforce. Permanent delegate, freeze authority,
+              transfer hooks — audited both in code and in legal reality.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         METHODOLOGY
+         ═══════════════════════════════════════════════ -->
+    <section id="methodology" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">// 03</p>
+          <h2 class="section-title">Methodology</h2>
+          <p class="section-desc">
+            The three documents that make this portfolio specialist, not generalist.
+          </p>
+        </div>
+
+        <div class="methodology-list">
+
+          <a class="methodology-item" href="https://github.com/colonelxy/audit-portfolio/blob/main/methodology/solana-checklist.md">
+            <div class="methodology-info">
+              <span class="methodology-tag">Solana</span>
+              <h3 class="methodology-title">Solana audit checklist</h3>
+              <p class="methodology-desc">
+                10 questions per handler — accounts, signers, PDAs, arithmetic,
+                failure paths, CPI, state consistency, compute, RWA, agents.
+              </p>
+            </div>
+            <span class="methodology-arrow">→</span>
+          </a>
+
+          <a class="methodology-item" href="https://github.com/colonelxy/audit-portfolio/blob/main/methodology/agent-security-framework.md">
+            <div class="methodology-info">
+              <span class="methodology-tag">Agents</span>
+              <h3 class="methodology-title">Agent security framework</h3>
+              <p class="methodology-desc">
+                LLM → tool → program → state. Prompt injection surfaces, policy gates,
+                memory persistence — what a pure smart-contract audit misses.
+              </p>
+            </div>
+            <span class="methodology-arrow">→</span>
+          </a>
+
+          <a class="methodology-item" href="https://github.com/colonelxy/audit-portfolio/blob/main/methodology/rwa-token2022-controls.md">
+            <div class="methodology-info">
+              <span class="methodology-tag">RWA</span>
+              <h3 class="methodology-title">RWA / Token-2022 control matrix</h3>
+              <p class="methodology-desc">
+                Permanent delegate, freeze authority, transfer hook, confidential transfers —
+                who can call, what state changes, what assumption breaks.
+              </p>
+            </div>
+            <span class="methodology-arrow">→</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         CONTACT
+         ═══════════════════════════════════════════════ -->
+    <section id="contact" class="section section-contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <p class="section-eyebrow">// 04</p>
+            <h2 class="section-title">Get in touch</h2>
+            <p class="section-desc">
+              Available for Solana program audits, agent-driven protocol reviews,
+              and RWA / Token-2022 token reviews.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <a href="mailto:harold2@proton.me" class="contact-link">
+              <span class="contact-label">email</span>
+              <span class="contact-value">harold2@proton.me</span>
+            </a>
+            <a href="https://x.com/colonelxy" class="contact-link" target="_blank" rel="noopener">
+              <span class="contact-label">x</span>
+              <span class="contact-value">@colonelxy</span>
+            </a>
+            <a href="https://github.com/colonelxy" class="contact-link" target="_blank" rel="noopener">
+              <span class="contact-label">github</span>
+              <span class="contact-value">colonelxy</span>
+            </a>
+            <a href="https://www.linkedin.com/in/colonelxy" class="contact-link" target="_blank" rel="noopener">
+              <span class="contact-label">linkedin</span>
+              <span class="contact-value">colonelxy</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Harold Achiando. A living index — every folder is a promise.</p>
+      <p class="footer-meta">Built for GitHub Pages · No trackers · No cookies</p>
+    </div>
+  </footer>
+
+</body>
+</html>
